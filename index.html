@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head> <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صمم تهنئة العيد باسمك</title>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#0b0f1a;
+    text-align:center;
+    color:white;
+    margin:0;
+    padding:20px;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+.image-wrapper{
+    position:relative;
+    display:inline-block;
+    max-width:90%;
+}
+
+.image-wrapper img{
+    width:100%;
+    max-width:700px;
+    border-radius:15px;
+}
+
+.name-text{
+    position:absolute;
+    left:50%;
+    bottom: 150px;   /* ← ده المكان الصح تحت كلمة عيد سعيد */
+    transform:translateX(-50%);
+    font-size:40px;
+    font-family: 'Cairo', sans-serif;
+    color:white;
+    font-weight:bold;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.7);
+    width:100%;
+}
+
+input{
+    padding:12px;
+    width:280px;
+    font-size:18px;
+    margin-top:20px;
+    border-radius:10px;
+    border:none;
+    outline:none;
+    text-align:center;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:10px;
+    background:#FFD700;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ffcc00;
+}
+</style>
+</head>
+
+<body>
+
+<h1>✨ اكتب اسمك واصنع تهنئة العيد ✨</h1>
+
+<div id="card" class="image-wrapper">
+    <img src="eid.jpg">
+    <div class="name-text" id="nameText"></div>
+</div>
+
+<br>
+
+<input type="text" id="nameInput" placeholder="اخوكم : معاذ حسين ">
+
+<br>
+
+<button onclick="updateName()">عرض الاسم</button>
+<button onclick="downloadImage()">تحميل الصورة</button>
+
+<script>
+function updateName(){
+    var name = document.getElementById("nameInput").value;
+    document.getElementById("nameText").innerText = name;
+}
+
+function downloadImage(){
+    html2canvas(document.querySelector("#card"), {scale:2}).then(canvas => {
+        var link = document.createElement("a");
+        link.download = "eid-card.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+    });
+}
+</script>
+
+</body>
+</html>
