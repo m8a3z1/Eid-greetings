@@ -24,27 +24,31 @@ h1{
 .image-wrapper{
     position:relative;
     display:inline-block;
-    max-width:90%;
+    width:100%;
+    max-width:700px;
 }
 
 .image-wrapper img{
     width:100%;
-    max-width:700px;
+    height:auto;
     border-radius:15px;
 }
 
 .name-text{
     position:absolute;
     left:50%;
-    bottom: 150px;   /* ← ده المكان الصح تحت كلمة عيد سعيد */
+    bottom:22%;   /* نسبة ثابتة من ارتفاع الصورة */
     transform:translateX(-50%);
-    font-size:40px;
-    font-family: 'Cairo', sans-serif;
+    font-size:clamp(22px, 4vw, 40px); /* حجم ذكي لكل الشاشات */
+    font-family:'Cairo', sans-serif;
     color:white;
     font-weight:bold;
-    text-shadow: 0 4px 10px rgba(0,0,0,0.7);
+    text-shadow:0 4px 3px rgba(0,0,0,0.7);
     width:100%;
+    text-align:center;
+    pointer-events:none;
 }
+
 
 input{
     padding:12px;
@@ -71,6 +75,11 @@ button{
 
 button:hover{
     background:#ffcc00;
+}
+@media (max-width:600px){
+    .name-text{
+        bottom:24%;
+    }
 }
 </style>
 </head>
